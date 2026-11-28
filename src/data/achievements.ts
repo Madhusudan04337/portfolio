@@ -3,9 +3,11 @@ import buildWithAiImg from "../assets/achievements/2.webp";
 import researchPaperImg from "../assets/achievements/3.webp";
 import researchPaperCert from "../assets/achievements/3c.webp";
 import promptWarsVolunteerImg from "../assets/achievements/v1.webp";
+import symposiumPreviewImg from "../assets/symposyms/1.webp";
 
 export interface AchievementSlide {
   project_id: string;
+  slug: string;
   type?: "swiper";
   category: string;
   left_panel: {
@@ -22,6 +24,7 @@ export interface AchievementSlide {
     visual_asset: string;
     card_style: string;
   };
+  preview_asset?: string;
 }
 
 export const achievementsData = [
@@ -51,6 +54,7 @@ export const achievementsData = [
 export const achievementsCarouselData: AchievementSlide[] = [
   {
     project_id: "00b",
+    slug: "research-paper-bicet-2026",
     category: "Research & Publication",
     left_panel: {
       header: "Research Paper Presentation – BICET 2026",
@@ -72,6 +76,7 @@ export const achievementsCarouselData: AchievementSlide[] = [
   },
   {
     project_id: "00a",
+    slug: "build-with-ai-bootcamp",
     category: "Developer Bootcamp",
     left_panel: {
       header: "Build with AI Bootcamp",
@@ -92,6 +97,7 @@ export const achievementsCarouselData: AchievementSlide[] = [
   },
   {
     project_id: "000",
+    slug: "google-cloud-ai-labs-series",
     category: "Cloud & AI Workshop",
     left_panel: {
       header: "Google Cloud AI Labs Series",
@@ -113,6 +119,7 @@ export const achievementsCarouselData: AchievementSlide[] = [
   },
   {
     project_id: "prompt-wars-volunteer",
+    slug: "prompt-wars-hackathon-volunteer",
     category: "Community & Volunteering",
     left_panel: {
       header: "Prompt Wars Hackathon – Volunteer",
@@ -133,6 +140,7 @@ export const achievementsCarouselData: AchievementSlide[] = [
   },
   {
     project_id: "swiper-slide",
+    slug: "symposium-victories",
     type: "swiper",
     category: "Competitive Milestone",
     left_panel: {
@@ -147,6 +155,11 @@ export const achievementsCarouselData: AchievementSlide[] = [
       location: "Statewide",
       button_text: "View LinkedIn Post",
       link: "https://www.linkedin.com/in/madhu-sudan-0006a429a/"
-    }
+    },
+    preview_asset: symposiumPreviewImg
   }
 ];
+
+export function getAchievementBySlug(slug: string): AchievementSlide | undefined {
+  return achievementsCarouselData.find((item) => item.slug === slug || item.project_id === slug);
+}

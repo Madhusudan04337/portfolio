@@ -13,22 +13,35 @@ import { Projects } from './components/Projects';
 import { ProjectDetail } from './components/ProjectDetail';
 import { Certifications } from './components/Certifications';
 import { Achievements } from './components/Achievements';
+import { AchievementDetail } from './components/AchievementDetail';
 import { Contact } from './components/Contact';
-import { getProjectBySlug } from './data';
+import { getProjectBySlug, getAchievementBySlug } from './data';
 
-function getSlugFromPath(pathname: string): string | null {
-  const match = pathname.match(/^\/projects\/([^/]+)\/?$/);
-  return match ? decodeURIComponent(match[1]) : null;
+type SubpageRoute =
+  | { kind: 'project'; slug: string }
+  | { kind: 'achievement'; slug: string }
+  | null;
+
+function parseRoute(pathname: string): SubpageRoute {
+  const projectMatch = pathname.match(/^\/projects\/([^/]+)\/?$/);
+  if (projectMatch) {
+    return { kind: 'project', slug: decodeURIComponent(projectMatch[1]) };
+  }
+  const achievementMatch = pathname.match(/^\/achievements\/([^/]+)\/?$/);
+  if (achievementMatch) {
+    return { kind: 'achievement', slug: decodeURIComponent(achievementMatch[1]) };
+  }
+  return null;
 }
 
 export default function App() {
-  const [projectSlug, setProjectSlug] = useState<string | null>(() =>
-    getSlugFromPath(window.location.pathname)
+  const [route, setRoute] = useState<SubpageRoute>(() =>
+    parseRoute(window.location.pathname)
   );
 
   useEffect(() => {
     const onPopState = () => {
-      setProjectSlug(getSlugFromPath(window.location.pathname));
+      setRoute(parseRoute(window.location.pathname));
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
@@ -39,14 +52,22 @@ export default function App() {
     if (window.location.pathname !== nextUrl) {
       window.history.pushState({}, '', nextUrl);
     }
-    setProjectSlug(slug);
+    setRoute({ kind: 'project', slug });
+  }, []);
+
+  const navigateToAchievement = useCallback((slug: string) => {
+    const nextUrl = `/achievements/${encodeURIComponent(slug)}`;
+    if (window.location.pathname !== nextUrl) {
+      window.history.pushState({}, '', nextUrl);
+    }
+    setRoute({ kind: 'achievement', slug });
   }, []);
 
   const navigateHome = useCallback((sectionId?: string) => {
-    const isSubpage = getSlugFromPath(window.location.pathname) !== null;
+    const isSubpage = parseRoute(window.location.pathname) !== null;
     if (isSubpage) {
       window.history.pushState({}, '', sectionId ? `/#${sectionId}` : '/');
-      setProjectSlug(null);
+      setRoute(null);
     }
 
     if (sectionId) {
@@ -65,7 +86,8 @@ export default function App() {
     }
   }, []);
 
-  const activeProject = projectSlug ? getProjectBySlug(projectSlug) : undefined;
+  const activeProject = route?.kind === 'project' ? getProjectBySlug(route.slug) : undefined;
+  const activeAchievement = route?.kind === 'achievement' ? getAchievementBySlug(route.slug) : undefined;
 
   return (
     <Layout onNavigateHome={navigateHome}>
@@ -74,6 +96,12 @@ export default function App() {
           project={activeProject}
           onBack={() => navigateHome('projects')}
           onSelectProject={navigateToProject}
+        />
+      ) : activeAchievement ? (
+        <AchievementDetail
+          achievement={activeAchievement}
+          onBack={() => navigateHome('achievements')}
+          onSelectAchievement={navigateToAchievement}
         />
       ) : (
         <>
@@ -84,7 +112,7 @@ export default function App() {
           <Projects onSelectProject={navigateToProject} />
           <Certifications />
           <div id="achievements">
-            <Achievements />
+            <Achievements onSelectAchievement={navigateToAchievement} />
           </div>
           <Contact />
         </>
