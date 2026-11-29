@@ -3,11 +3,20 @@ import buildWithAiImg from "../assets/achievements/2.webp";
 import researchPaperImg from "../assets/achievements/3.webp";
 import researchPaperCert from "../assets/achievements/3c.webp";
 import promptWarsVolunteerImg from "../assets/achievements/v1.webp";
-import symposiumPreviewImg from "../assets/symposyms/1.webp";
+import promptWarsSwagImg from "../assets/achievements/v3.png";
+import promptWarsKitImg from "../assets/achievements/v4.png";
+import symposiumImg1 from "../assets/symposyms/1.webp";
+import symposiumImg2 from "../assets/symposyms/2.webp";
+import symposiumImg3 from "../assets/symposyms/3.webp";
+import symposiumImg4 from "../assets/symposyms/4.webp";
+import symposiumImg5 from "../assets/symposyms/5.webp";
+import symposiumImg6 from "../assets/symposyms/6.webp";
+import symposiumImg7 from "../assets/symposyms/7.webp";
 
 export interface AchievementSlide {
   project_id: string;
   slug: string;
+  short_title: string;
   type?: "swiper";
   category: string;
   left_panel: {
@@ -23,8 +32,19 @@ export interface AchievementSlide {
   right_panel?: {
     visual_asset: string;
     card_style: string;
+    stack_asset?: string;
+    stack_object_position?: string;
   };
   preview_asset?: string;
+}
+
+export interface AchievementSphereItem {
+  id: string;
+  slug: string;
+  title: string;
+  category: string;
+  image: string;
+  objectPosition?: "center" | "top";
 }
 
 export const achievementsData = [
@@ -55,6 +75,7 @@ export const achievementsCarouselData: AchievementSlide[] = [
   {
     project_id: "00b",
     slug: "research-paper-bicet-2026",
+    short_title: "BICET 2026 Research Paper",
     category: "Research & Publication",
     left_panel: {
       header: "Research Paper Presentation – BICET 2026",
@@ -77,6 +98,7 @@ export const achievementsCarouselData: AchievementSlide[] = [
   {
     project_id: "00a",
     slug: "build-with-ai-bootcamp",
+    short_title: "Build with AI Bootcamp",
     category: "Developer Bootcamp",
     left_panel: {
       header: "Build with AI Bootcamp",
@@ -98,6 +120,7 @@ export const achievementsCarouselData: AchievementSlide[] = [
   {
     project_id: "000",
     slug: "google-cloud-ai-labs-series",
+    short_title: "Google Cloud AI Labs",
     category: "Cloud & AI Workshop",
     left_panel: {
       header: "Google Cloud AI Labs Series",
@@ -120,6 +143,7 @@ export const achievementsCarouselData: AchievementSlide[] = [
   {
     project_id: "prompt-wars-volunteer",
     slug: "prompt-wars-hackathon-volunteer",
+    short_title: "Prompt Wars Volunteer",
     category: "Community & Volunteering",
     left_panel: {
       header: "Prompt Wars Hackathon – Volunteer",
@@ -135,12 +159,14 @@ export const achievementsCarouselData: AchievementSlide[] = [
     },
     right_panel: {
       visual_asset: promptWarsVolunteerImg,
-      card_style: "dynamic_3d_render"
+      card_style: "dynamic_3d_render",
+      stack_object_position: "50% 18%"
     }
   },
   {
     project_id: "swiper-slide",
     slug: "symposium-victories",
+    short_title: "Symposium Victories",
     type: "swiper",
     category: "Competitive Milestone",
     left_panel: {
@@ -154,10 +180,39 @@ export const achievementsCarouselData: AchievementSlide[] = [
       organizer: "Inter-Collegiate Symposiums",
       location: "Statewide",
       button_text: "View LinkedIn Post",
-      link: "https://www.linkedin.com/in/madhu-sudan-0006a429a/"
+      link: "https://www.linkedin.com/in/madhusudan-chennai/details/featured/"
     },
-    preview_asset: symposiumPreviewImg
+    right_panel: {
+      visual_asset: symposiumImg7,
+      card_style: "dynamic_3d_render",
+      stack_asset: symposiumImg7
+    },
+    preview_asset: symposiumImg1
   }
+];
+
+export const achievementSphereItems: AchievementSphereItem[] = [
+  { id: "sphere-0", slug: "research-paper-bicet-2026", title: "BICET 2026 Research Paper", category: "Research & Publication", image: researchPaperImg },
+  { id: "sphere-1", slug: "symposium-victories", title: "Symposium Victories", category: "Competitive Milestone", image: symposiumImg1 },
+  { id: "sphere-2", slug: "google-cloud-ai-labs-series", title: "Google Cloud AI Labs", category: "Cloud & AI Workshop", image: googleAiLabImg },
+  { id: "sphere-3", slug: "prompt-wars-hackathon-volunteer", title: "Prompt Wars Volunteer", category: "Community & Volunteering", image: promptWarsVolunteerImg, objectPosition: "top" },
+  { id: "sphere-4", slug: "build-with-ai-bootcamp", title: "Build with AI Bootcamp", category: "Developer Bootcamp", image: buildWithAiImg },
+  { id: "sphere-5", slug: "symposium-victories", title: "Symposium Victories", category: "Competitive Milestone", image: symposiumImg2 },
+  { id: "sphere-6", slug: "research-paper-bicet-2026", title: "BICET 2026 Research Paper", category: "Research & Publication", image: researchPaperCert },
+  { id: "sphere-7", slug: "prompt-wars-hackathon-volunteer", title: "Prompt Wars Volunteer", category: "Community & Volunteering", image: promptWarsSwagImg },
+  { id: "sphere-8", slug: "symposium-victories", title: "Symposium Victories", category: "Competitive Milestone", image: symposiumImg3 },
+  { id: "sphere-9", slug: "google-cloud-ai-labs-series", title: "Google Cloud AI Labs", category: "Cloud & AI Workshop", image: googleAiLabImg },
+  { id: "sphere-10", slug: "symposium-victories", title: "Symposium Victories", category: "Competitive Milestone", image: symposiumImg4 },
+  { id: "sphere-11", slug: "build-with-ai-bootcamp", title: "Build with AI Bootcamp", category: "Developer Bootcamp", image: buildWithAiImg },
+  { id: "sphere-12", slug: "prompt-wars-hackathon-volunteer", title: "Prompt Wars Volunteer", category: "Community & Volunteering", image: promptWarsKitImg },
+  { id: "sphere-13", slug: "symposium-victories", title: "Symposium Victories", category: "Competitive Milestone", image: symposiumImg5 },
+  { id: "sphere-14", slug: "research-paper-bicet-2026", title: "BICET 2026 Research Paper", category: "Research & Publication", image: researchPaperImg },
+  { id: "sphere-15", slug: "symposium-victories", title: "Symposium Victories", category: "Competitive Milestone", image: symposiumImg6 },
+  { id: "sphere-16", slug: "google-cloud-ai-labs-series", title: "Google Cloud AI Labs", category: "Cloud & AI Workshop", image: googleAiLabImg },
+  { id: "sphere-17", slug: "prompt-wars-hackathon-volunteer", title: "Prompt Wars Volunteer", category: "Community & Volunteering", image: promptWarsVolunteerImg, objectPosition: "top" },
+  { id: "sphere-18", slug: "build-with-ai-bootcamp", title: "Build with AI Bootcamp", category: "Developer Bootcamp", image: buildWithAiImg },
+  { id: "sphere-19", slug: "symposium-victories", title: "Symposium Victories", category: "Competitive Milestone", image: symposiumImg7 },
+  { id: "sphere-20", slug: "research-paper-bicet-2026", title: "BICET 2026 Research Paper", category: "Research & Publication", image: researchPaperCert },
 ];
 
 export function getAchievementBySlug(slug: string): AchievementSlide | undefined {

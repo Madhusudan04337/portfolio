@@ -111,9 +111,7 @@ export default function App() {
           <Skills />
           <Projects onSelectProject={navigateToProject} />
           <Certifications />
-          <div id="achievements">
-            <Achievements onSelectAchievement={navigateToAchievement} />
-          </div>
+          <Achievements onSelectAchievement={navigateToAchievement} />
           <Contact />
         </>
       )}
