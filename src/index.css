@@ -7,12 +7,14 @@
   --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
 }
 
-html {
-  scroll-behavior: smooth;
+@media (min-width: 768px) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
 
 body {
-  @apply bg-zinc-50 text-zinc-900 font-sans antialiased overflow-x-hidden;
+  @apply bg-zinc-50 text-zinc-900 font-sans antialiased overflow-x-clip;
 }
 
 /* Custom Utilities based on provided JSON specifications */

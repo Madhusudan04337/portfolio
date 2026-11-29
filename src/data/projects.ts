@@ -1,6 +1,15 @@
+export interface ProjectTheme {
+  hue: number;
+  saturation: number;
+  accent: string;
+  particlePrimary: string;
+  particleSecondary: string;
+}
+
 export interface ProjectItem {
   id: string;
   slug: string;
+  theme: ProjectTheme;
   leftPanel: {
     header: string;
     body: string;
@@ -22,6 +31,13 @@ export const showcaseData: ProjectItem[] = [
   {
     id: "002",
     slug: "travello",
+    theme: {
+      hue: 215,
+      saturation: 52,
+      accent: "#1E40AF",
+      particlePrimary: "#2563EB",
+      particleSecondary: "#0EA5E9"
+    },
     leftPanel: {
       header: "Travello",
       body: "Built a full-stack travel platform using Django and PostgreSQL, featuring destination discovery, secure booking workflows, and an intuitive interface for travel exploration.",
@@ -43,6 +59,13 @@ export const showcaseData: ProjectItem[] = [
   {
     id: "007",
     slug: "resume-builder",
+    theme: {
+      hue: 258,
+      saturation: 44,
+      accent: "#5B21B6",
+      particlePrimary: "#7C3AED",
+      particleSecondary: "#A855F7"
+    },
     leftPanel: {
       header: "Resume Builder",
       body: "Developed an AI-powered resume builder featuring modular sections, real-time previews, automated data extraction, and PDF generation for streamlined resume creation.",
@@ -64,6 +87,13 @@ export const showcaseData: ProjectItem[] = [
   {
     id: "003",
     slug: "kitchen-vision",
+    theme: {
+      hue: 132,
+      saturation: 34,
+      accent: "#1F5E3B",
+      particlePrimary: "#2E7D4F",
+      particleSecondary: "#74A57F"
+    },
     leftPanel: {
       header: "Kitchen Vision",
       body: "Created an AI-powered culinary assistant using computer vision to identify ingredients, recommend suitable recipes, and deliver an interactive experience through Streamlit.",
@@ -85,6 +115,13 @@ export const showcaseData: ProjectItem[] = [
   {
     id: "006",
     slug: "gitlens",
+    theme: {
+      hue: 232,
+      saturation: 46,
+      accent: "#3730A3",
+      particlePrimary: "#4F46E5",
+      particleSecondary: "#06B6D4"
+    },
     leftPanel: {
       header: "GitLens",
       body: "Built an AI-powered GitHub profile card generator using React and FastAPI, integrating developer data and Gemini AI to create personalized and responsive profile cards.",
@@ -106,6 +143,13 @@ export const showcaseData: ProjectItem[] = [
   {
     id: "004",
     slug: "ev-charge-demand",
+    theme: {
+      hue: 198,
+      saturation: 52,
+      accent: "#0369A1",
+      particlePrimary: "#0284C7",
+      particleSecondary: "#22D3EE"
+    },
     leftPanel: {
       header: "EV Charge Demand",
       body: "Developed a predictive analytics platform for electric vehicle charging demand, combining machine learning models and interactive visualizations to explore urban infrastructure requirements.",
@@ -127,6 +171,13 @@ export const showcaseData: ProjectItem[] = [
   {
     id: "teen-cabs",
     slug: "teen-cabs",
+    theme: {
+      hue: 148,
+      saturation: 38,
+      accent: "#166534",
+      particlePrimary: "#15803D",
+      particleSecondary: "#D97706"
+    },
     leftPanel: {
       header: "Teen Cabs – Modern Teen Mobility",
       body: "Developed a modern teen mobility platform featuring safety information, parent connectivity, interactive experiences, and responsive interfaces with engaging animations and theme support.",
@@ -156,6 +207,13 @@ export const showcaseData: ProjectItem[] = [
   {
     id: "005",
     slug: "nexila-technologies-clone",
+    theme: {
+      hue: 208,
+      saturation: 52,
+      accent: "#0369A1",
+      particlePrimary: "#2563EB",
+      particleSecondary: "#38BDF8"
+    },
     leftPanel: {
       header: "Nexila Technologies Clone",
       body: "Recreated a corporate website with high visual accuracy, responsive layouts, and smooth scrolling interactions, demonstrating practical frontend development and interface implementation skills.",
@@ -177,6 +235,13 @@ export const showcaseData: ProjectItem[] = [
   {
     id: "001",
     slug: "niral-verse-2k26",
+    theme: {
+      hue: 26,
+      saturation: 54,
+      accent: "#C2410C",
+      particlePrimary: "#EA580C",
+      particleSecondary: "#06B6D4"
+    },
     leftPanel: {
       header: "Niral-Verse 2K26",
       body: "Engineered the annual technical fest portal for Hindustan College of Arts & Science, featuring immersive digital visuals, event countdowns, and symposium registration workflows.",
@@ -198,6 +263,13 @@ export const showcaseData: ProjectItem[] = [
   {
     id: "000",
     slug: "mobile-banking-app",
+    theme: {
+      hue: 20,
+      saturation: 56,
+      accent: "#C2410C",
+      particlePrimary: "#EA580C",
+      particleSecondary: "#1E3A8A"
+    },
     leftPanel: {
       header: "Mobile Banking App",
       body: "Designed a modern mobile banking experience in Figma, focusing on intuitive navigation, secure financial workflows, and clean interfaces for seamless digital banking.",
