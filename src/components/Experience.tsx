@@ -40,7 +40,7 @@ export function Experience() {
             trigger: containerEl,
             start: "top 75%",
             end: "bottom 65%",
-            scrub: 0.7,
+            scrub: 1.1,
             invalidateOnRefresh: true,
           },
         }
@@ -52,6 +52,9 @@ export function Experience() {
 
   const toggleExpand = (id: string) => {
     setExpandedId(expandedId === id ? null : id);
+    window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 300);
   };
 
   return (
@@ -142,7 +145,7 @@ export function Experience() {
                     </div>
                   </div>
 
-                  <AnimatePresence>
+                  <AnimatePresence initial={false}>
                     {isExpanded && (
                       <motion.div
                         initial={{ height: 0, opacity: 0 }}

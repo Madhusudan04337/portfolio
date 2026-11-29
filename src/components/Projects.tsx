@@ -249,10 +249,13 @@ export const Projects = ({ onSelectProject }: ProjectsProps) => {
   const count = showcaseData.length;
   const [active, setActive] = useState(() => Math.min(2, count - 1));
   const [mobileSlideIndex, setMobileSlideIndex] = useState(0);
-  const mobilePinRef = useRef<HTMLDivElement>(null);
+  const mobileRunwayRef = useRef<HTMLDivElement>(null);
   const mobileTrackRef = useRef<HTMLDivElement>(null);
+  const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 
   const activeTheme = showcaseData[active]?.theme ?? showcaseData[0].theme;
+  const mobileActiveTheme =
+    showcaseData[mobileSlideIndex]?.theme ?? showcaseData[0].theme;
 
   useEffect(() => {
     showcaseData.forEach((item) => {
@@ -261,9 +264,9 @@ export const Projects = ({ onSelectProject }: ProjectsProps) => {
   }, []);
 
   useEffect(() => {
-    const pinEl = mobilePinRef.current;
+    const runwayEl = mobileRunwayRef.current;
     const trackEl = mobileTrackRef.current;
-    if (!pinEl || !trackEl) return;
+    if (!runwayEl || !trackEl) return;
 
     const mm = gsap.matchMedia();
 
@@ -275,16 +278,18 @@ export const Projects = ({ onSelectProject }: ProjectsProps) => {
         xPercent: -100 * (slides.length - 1),
         ease: 'none',
         scrollTrigger: {
-          trigger: pinEl,
-          pin: true,
-          scrub: 1,
-          snap: 1 / (slides.length - 1),
+          trigger: runwayEl,
           start: 'top top',
-          end: () => `+=${Math.max(2400, (slides.length - 1) * 420)}`,
+          end: 'bottom bottom',
+          scrub: 0.95,
+          refreshPriority: 1,
           invalidateOnRefresh: true,
           onUpdate: (self) => {
-            const idx = Math.round(self.progress * (slides.length - 1));
-            setMobileSlideIndex(idx);
+            const idx = Math.min(
+              slides.length - 1,
+              Math.max(0, Math.round(self.progress * (slides.length - 1)))
+            );
+            setMobileSlideIndex((prev) => (prev === idx ? prev : idx));
           },
         },
       });
@@ -300,6 +305,49 @@ export const Projects = ({ onSelectProject }: ProjectsProps) => {
     };
   }, []);
 
+  const scrollToMobileSlide = (targetIdx: number) => {
+    const clampedIdx = Math.min(count - 1, Math.max(0, targetIdx));
+    const runwayEl = mobileRunwayRef.current;
+    if (!runwayEl) return;
+
+    const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduce) {
+      const slides = mobileTrackRef.current?.querySelectorAll<HTMLElement>('.mobile-project-slide');
+      slides?.[clampedIdx]?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+      setMobileSlideIndex(clampedIdx);
+      return;
+    }
+
+    const runwayTop = runwayEl.getBoundingClientRect().top + window.scrollY;
+    const maxScroll = Math.max(1, runwayEl.offsetHeight - window.innerHeight);
+    const targetY = runwayTop + (clampedIdx / Math.max(1, count - 1)) * maxScroll;
+    window.scrollTo({ top: targetY, behavior: 'smooth' });
+  };
+
+  const handleMobileTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+    const t = e.touches[0];
+    if (!t) return;
+    touchStartRef.current = { x: t.clientX, y: t.clientY };
+  };
+
+  const handleMobileTouchEnd = (e: React.TouchEvent<HTMLDivElement>) => {
+    const start = touchStartRef.current;
+    touchStartRef.current = null;
+    const t = e.changedTouches[0];
+    if (!start || !t) return;
+
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+      if (dx < 0 && mobileSlideIndex < count - 1) {
+        scrollToMobileSlide(mobileSlideIndex + 1);
+      } else if (dx > 0 && mobileSlideIndex > 0) {
+        scrollToMobileSlide(mobileSlideIndex - 1);
+      }
+    }
+  };
+
   const handleSelectProject = (slug: string) => {
     if (onSelectProject) {
       onSelectProject(slug);
@@ -308,6 +356,10 @@ export const Projects = ({ onSelectProject }: ProjectsProps) => {
     window.history.pushState({}, '', `/projects/${slug}`);
     window.dispatchEvent(new PopStateEvent('popstate'));
   };
+
+  const mobileThemeVars = {
+    '--proj-accent': mobileActiveTheme.accent,
+  } as CSSProperties;
 
   const desktopThemeVars = {
     '--proj-hue': `${activeTheme.hue}deg`,
@@ -320,50 +372,84 @@ export const Projects = ({ onSelectProject }: ProjectsProps) => {
       id="projects"
       className="projects-section py-0 md:py-28 bg-white relative overflow-x-clip border-t border-zinc-200"
     >
-      {/* Mobile Only: Pinned GSAP Horizontal ScrollTrigger Slides */}
-      <div ref={mobilePinRef} className="mobile-projects-pin-stage md:hidden">
-        <header className="projects-heading">
-          <div>
-            <p className="projects-eyebrow">Featured Work</p>
-            <h2>Projects</h2>
-            <span className="projects-heading-rule" />
-          </div>
-          <span className="text-xs font-mono text-zinc-500 tabular-nums">
-            <span className="text-zinc-900 font-semibold">
-              {String(mobileSlideIndex + 1).padStart(2, '0')}
-            </span>
-            {' / '}
-            {String(count).padStart(2, '0')}
-          </span>
-        </header>
+      {/* Mobile Only: CSS Sticky Runway + Smooth GSAP Horizontal Scrub (no pin jitter) */}
+      <div
+        ref={mobileRunwayRef}
+        className="mobile-projects-runway md:hidden"
+        style={mobileThemeVars}
+      >
+        <div className="mobile-projects-sticky">
+          <header className="projects-heading">
+            <div>
+              <p className="projects-eyebrow">Featured Work</p>
+              <h2>Projects</h2>
+              <span className="projects-heading-rule" />
+            </div>
 
-        <div className="mobile-horizontal-viewport">
-          <div ref={mobileTrackRef} className="mobile-horizontal-track">
-            {showcaseData.map((item) => (
-              <div key={item.id} className="mobile-project-slide">
-                <MobileProjectShortCard
-                  project={item}
-                  onSelect={handleSelectProject}
-                />
-              </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Previous project"
+                disabled={mobileSlideIndex === 0}
+                onClick={() => scrollToMobileSlide(mobileSlideIndex - 1)}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 disabled:opacity-35 transition-opacity"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <span className="text-xs font-mono text-zinc-500 tabular-nums min-w-[3.2rem] text-center">
+                <span className="text-zinc-900 font-semibold">
+                  {String(mobileSlideIndex + 1).padStart(2, '0')}
+                </span>
+                {' / '}
+                {String(count).padStart(2, '0')}
+              </span>
+              <button
+                type="button"
+                aria-label="Next project"
+                disabled={mobileSlideIndex === count - 1}
+                onClick={() => scrollToMobileSlide(mobileSlideIndex + 1)}
+                className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-700 disabled:opacity-35 transition-opacity"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </header>
+
+          <div
+            className="mobile-horizontal-viewport"
+            onTouchStart={handleMobileTouchStart}
+            onTouchEnd={handleMobileTouchEnd}
+          >
+            <div ref={mobileTrackRef} className="mobile-horizontal-track">
+              {showcaseData.map((item) => (
+                <div key={item.id} className="mobile-project-slide">
+                  <MobileProjectShortCard
+                    project={item}
+                    onSelect={handleSelectProject}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex items-center justify-center gap-1.5 mt-3.5" aria-label="Choose mobile project">
+            {showcaseData.map((item, idx) => (
+              <button
+                key={item.id}
+                type="button"
+                aria-label={`View ${item.leftPanel.header}`}
+                onClick={() => scrollToMobileSlide(idx)}
+                className="h-1.5 rounded-full transition-all duration-200 cursor-pointer"
+                style={{
+                  width: idx === mobileSlideIndex ? '1.5rem' : '0.375rem',
+                  backgroundColor:
+                    idx === mobileSlideIndex
+                      ? mobileActiveTheme.accent
+                      : '#d4d4d8',
+                }}
+              />
             ))}
           </div>
-        </div>
-
-        <div className="flex items-center justify-center gap-1.5 mt-4" aria-hidden="true">
-          {showcaseData.map((item, idx) => (
-            <span
-              key={item.id}
-              className="h-1.5 rounded-full transition-all duration-200"
-              style={{
-                width: idx === mobileSlideIndex ? '1.5rem' : '0.375rem',
-                backgroundColor:
-                  idx === mobileSlideIndex
-                    ? showcaseData[mobileSlideIndex]?.theme.accent ?? '#4A32A1'
-                    : '#d4d4d8',
-              }}
-            />
-          ))}
         </div>
       </div>
 

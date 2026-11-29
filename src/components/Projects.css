@@ -201,19 +201,29 @@
   animation: proj-float 6s ease-in-out infinite;
 }
 
-/* Mobile-only pinned horizontal slide section */
-.mobile-projects-pin-stage {
+/* Mobile-only sticky runway horizontal slide section (no GSAP pin jitter) */
+.mobile-projects-runway {
+  position: relative;
+  width: 100%;
+  height: 440svh;
+}
+
+.mobile-projects-sticky {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  width: 100%;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  min-height: 100svh;
-  width: 100%;
-  padding: 3.5rem 1rem 5.5rem;
+  padding: 1.5rem 1rem 5.25rem;
+  overflow: hidden;
 }
 
 .mobile-horizontal-viewport {
   width: 100%;
   overflow: hidden;
+  touch-action: pan-y;
 }
 
 .mobile-horizontal-track {
@@ -258,23 +268,28 @@
 
 .mobile-project-card-media {
   width: 100%;
+  aspect-ratio: 5 / 4;
+  max-height: 40svh;
   background: #f4f4f5;
   padding: 0;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .mobile-project-card-media img {
   display: block;
   width: 100%;
-  height: auto;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
   border-radius: 0;
 }
 
 .mobile-project-card-body {
-  padding: 1rem 1.15rem;
+  padding: 0.95rem 1.1rem 1rem;
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.4rem;
 }
 
 .mobile-project-card-title {
@@ -294,7 +309,7 @@
   margin: 0;
   font-family: var(--font-sans);
   font-size: 0.875rem;
-  line-height: 1.5;
+  line-height: 1.45;
   color: #52525b;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -303,8 +318,8 @@
 }
 
 .mobile-project-card-footer {
-  margin-top: 0.45rem;
-  padding-top: 0.65rem;
+  margin-top: 0.35rem;
+  padding-top: 0.6rem;
   border-top: 1px solid #f4f4f5;
   display: flex;
   align-items: center;
@@ -315,7 +330,7 @@
 }
 
 @media (min-width: 768px) {
-  .mobile-projects-pin-stage {
+  .mobile-projects-runway {
     display: none;
   }
 }
@@ -323,7 +338,7 @@
 @media (max-width: 767px) {
   .projects-heading {
     align-items: flex-end;
-    margin-bottom: 1.15rem;
+    margin-bottom: 1rem;
   }
 
   .proj-3d-wrapper {
@@ -340,9 +355,20 @@
     animation: none;
   }
 
+  .mobile-projects-runway {
+    height: auto;
+  }
+
+  .mobile-projects-sticky {
+    position: relative;
+    height: auto;
+    padding: 3rem 1rem 3.5rem;
+  }
+
   .mobile-horizontal-viewport {
     overflow-x: auto;
     scroll-snap-type: x mandatory;
+    touch-action: pan-x pan-y;
   }
 
   .mobile-project-slide {

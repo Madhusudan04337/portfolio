@@ -1,10 +1,21 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { Award, ChevronDown, ChevronUp } from "lucide-react";
 import { certificationsData } from "../data";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function Certifications() {
   const [showAll, setShowAll] = useState(false);
+
+  useEffect(() => {
+    const id = window.setTimeout(() => {
+      ScrollTrigger.refresh();
+    }, 320);
+    return () => window.clearTimeout(id);
+  }, [showAll]);
 
   const visibleCertifications = showAll
     ? certificationsData

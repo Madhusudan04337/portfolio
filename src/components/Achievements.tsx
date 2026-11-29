@@ -148,19 +148,19 @@ function MobileAchievementSphere({
       updateSphereFocus(rotationState.ry, rotationState.rx);
 
       const tween = gsap.to(rotationState, {
-        ry: 522,
-        rx: 28,
+        ry: 342,
+        rx: 24,
         ease: "none",
         scrollTrigger: {
           trigger: galleryEl,
           start: "top top",
           end: "bottom bottom",
-          scrub: 1,
+          scrub: 1.3,
           refreshPriority: -1,
           invalidateOnRefresh: true,
-          onUpdate: () => {
-            updateSphereFocus(rotationState.ry, rotationState.rx);
-          },
+        },
+        onUpdate: () => {
+          updateSphereFocus(rotationState.ry, rotationState.rx);
         },
       });
 
@@ -367,7 +367,7 @@ function DesktopAchievementStack() {
           trigger: containerEl,
           start: "top top",
           end: "bottom bottom",
-          scrub: 1.15,
+          scrub: 1.45,
           refreshPriority: -1,
           invalidateOnRefresh: true,
         },

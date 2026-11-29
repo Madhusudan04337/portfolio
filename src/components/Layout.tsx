@@ -1,6 +1,10 @@
 import { motion, useScroll, useSpring } from "motion/react";
-import { ReactNode } from "react";
+import { ReactNode, useEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { BottomNav } from "./BottomNav";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function Layout({
   children,
@@ -9,12 +13,47 @@ export function Layout({
   children: ReactNode;
   onNavigateHome?: (sectionId?: string) => void;
 }) {
+  const mainRef = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll();
   const smoothProgress = useSpring(scrollYProgress, {
     stiffness: 100,
     damping: 30,
     restDelta: 0.001,
   });
+
+  useEffect(() => {
+    const mainEl = mainRef.current;
+    if (!mainEl) return;
+
+    let rafId = 0;
+    let lastHeight = mainEl.scrollHeight;
+
+    const scheduleRefresh = () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      rafId = window.requestAnimationFrame(() => {
+        ScrollTrigger.refresh();
+      });
+    };
+
+    const observer = new ResizeObserver(() => {
+      const nextHeight = mainEl.scrollHeight;
+      if (Math.abs(nextHeight - lastHeight) > 2) {
+        lastHeight = nextHeight;
+        scheduleRefresh();
+      }
+    });
+
+    observer.observe(mainEl);
+
+    if (document.fonts?.ready) {
+      document.fonts.ready.then(scheduleRefresh).catch(() => {});
+    }
+
+    return () => {
+      observer.disconnect();
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, []);
 
   const handleNavClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
@@ -112,7 +151,7 @@ export function Layout({
         </motion.nav>
       </header>
 
-      <main className="flex-1 pt-1">{children}</main>
+      <main ref={mainRef} className="flex-1 pt-1">{children}</main>
 
       <footer className="bg-zinc-50 border-t border-zinc-200 py-8 px-6 pb-24 md:pb-8 text-center text-xs text-zinc-500">
         <p>© {new Date().getFullYear()} Madhusudan • Crafted in Chennai</p>

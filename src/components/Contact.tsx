@@ -61,9 +61,10 @@ export function Contact() {
           <div className="lg:w-5/12 space-y-10">
             <div className="space-y-4">
               <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
                 className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5E35B1]/10 border border-[#5E35B1]/20 text-[#5E35B1] text-xs font-mono uppercase tracking-wider font-bold"
               >
                 <span className="w-2 h-2 rounded-full bg-[#5E35B1] animate-pulse" />
@@ -73,7 +74,8 @@ export function Contact() {
               <motion.h2
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
                 className="text-3xl md:text-5xl font-display font-bold text-zinc-900 tracking-tight leading-tight"
               >
                 Let's build <br />
@@ -84,8 +86,8 @@ export function Contact() {
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.1 }}
+                viewport={{ once: true, margin: "-40px" }}
+                transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
                 className="text-zinc-600 text-base max-w-md leading-relaxed"
               >
                 Have a vision? I have the tools. Reach out and let's turn your ideas into crisp, high-performance digital reality.
@@ -102,8 +104,8 @@ export function Contact() {
                   key={item.label}
                   initial={{ opacity: 0, x: -20 }}
                   whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.1 * idx }}
+                  viewport={{ once: true, margin: "-40px" }}
+                  transition={{ duration: 0.6, delay: 0.08 * idx, ease: [0.16, 1, 0.3, 1] }}
                   className="group flex items-center gap-4"
                 >
                   <div className="w-12 h-12 rounded-2xl bg-white border border-zinc-200 flex items-center justify-center shadow-sm group-hover:border-[#4A32A1]/40 group-hover:shadow-[#4A32A1]/10 transition-all duration-300 shrink-0">
@@ -124,8 +126,8 @@ export function Contact() {
             <motion.div
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.65, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
               className="pt-6 border-t border-zinc-200"
             >
               <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 font-bold mb-4">
@@ -158,7 +160,8 @@ export function Contact() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+            viewport={{ once: true, margin: "-40px" }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
             className="lg:w-7/12 w-full relative"
           >
             <div className="hidden md:block absolute -top-6 -right-6 w-24 h-24 bg-[#5E35B1]/10 rounded-full blur-2xl" />
