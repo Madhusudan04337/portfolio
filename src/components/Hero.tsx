@@ -22,91 +22,179 @@ export function Hero() {
   }, [count]);
 
   return (
-    <section className="relative min-h-[100dvh] flex items-center justify-center pt-20 md:pt-32 pb-20 px-6 bg-white overflow-hidden" id="hero">
-      {/* Background Graphic (Clean animated floating geometric objects) */}
+    <section className="relative min-h-[100dvh] flex items-center justify-center pt-20 md:pt-32 pb-20 px-6 bg-[#FAFAFA] overflow-hidden" id="hero">
+      {/* Architectural Background Canvas: Soft Mesh + Radial Grid + Rotating Orbital System */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
-        {/* Large Orbital Ring */}
-        <motion.div
-          animate={
-            prefersReducedMotion
-              ? undefined
-              : {
-                  x: [0, -24, 10, 0],
-                  y: [0, 18, -12, 0],
-                  rotate: [45, 62, 38, 45],
-                  scale: [1, 1.035, 0.985, 1],
-                }
-          }
-          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute right-[-10%] md:right-[-10%] top-[5%] md:top-[10%] w-[400px] h-[400px] md:w-[800px] md:h-[800px] border-[40px] md:border-[120px] border-[#4A32A1]/[0.055] rounded-full will-change-transform"
-          style={{ rotate: 45 }}
+        {/* Subtle Architectural Grid fading toward edges */}
+        <div
+          className="absolute inset-0 opacity-70"
+          style={{
+            backgroundImage:
+              "radial-gradient(circle at 1px 1px, rgba(74, 50, 161, 0.16) 1px, transparent 0), linear-gradient(rgba(74, 50, 161, 0.038) 1px, transparent 1px), linear-gradient(90deg, rgba(74, 50, 161, 0.038) 1px, transparent 1px)",
+            backgroundSize: "48px 48px",
+            WebkitMaskImage:
+              "radial-gradient(ellipse 85% 80% at 58% 48%, black 35%, transparent 100%)",
+            maskImage:
+              "radial-gradient(ellipse 85% 80% at 58% 48%, black 35%, transparent 100%)",
+          }}
         />
 
-        {/* Large Counter-Rotating Rounded Square Frame */}
+        {/* Ambient Drifting Teal & Violet Color Washes */}
         <motion.div
           animate={
             prefersReducedMotion
               ? undefined
               : {
-                  x: [0, 26, -14, 0],
-                  y: [0, -24, 14, 0],
-                  rotate: [-12, 8, -20, -12],
-                  scale: [1, 0.965, 1.025, 1],
-                }
-          }
-          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute right-[-30%] md:right-[-20%] top-[40%] w-[500px] h-[500px] md:w-[600px] md:h-[600px] border-[80px] md:border-[100px] border-[#4A32A1]/10 rounded-[80px] hidden sm:block will-change-transform"
-          style={{ rotate: -12 }}
-        />
-
-        {/* Soft Drifting Teal Ambient Circle */}
-        <motion.div
-          animate={
-            prefersReducedMotion
-              ? undefined
-              : {
-                  x: [0, 28, -16, 0],
-                  y: [0, -20, 18, 0],
+                  x: [0, 32, -18, 0],
+                  y: [0, -24, 16, 0],
                   scale: [1, 1.08, 0.96, 1],
                 }
           }
-          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-          className="absolute left-[-12%] bottom-[-8%] w-[280px] h-[280px] md:w-[420px] md:h-[420px] bg-[#7CE1D4]/20 rounded-full blur-[90px] will-change-transform"
+          transition={{ duration: 16, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute right-[4%] top-[14%] w-[360px] h-[360px] md:w-[540px] md:h-[540px] rounded-full bg-[#4A32A1]/[0.075] blur-[95px] will-change-transform"
         />
 
-        {/* Crisp Floating Geometric Ring Object (Left Upper) */}
         <motion.div
           animate={
             prefersReducedMotion
               ? undefined
               : {
-                  x: [0, 22, -10, 0],
-                  y: [0, -18, 12, 0],
-                  rotate: [0, 90, 180, 360],
+                  x: [0, -26, 20, 0],
+                  y: [0, 22, -14, 0],
+                  scale: [1, 1.1, 0.94, 1],
                 }
           }
-          transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
-          className="hidden md:block absolute left-[6%] top-[18%] w-24 h-24 rounded-[26px] border-[10px] border-[#4A32A1]/[0.06] will-change-transform"
+          transition={{ duration: 19, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute right-[10%] bottom-[6%] w-[300px] h-[300px] md:w-[460px] md:h-[460px] rounded-full bg-[#7CE1D4]/25 blur-[95px] will-change-transform"
         />
 
-        {/* Small Floating Accent Ring (Center Bottom) */}
         <motion.div
           animate={
             prefersReducedMotion
               ? undefined
               : {
-                  x: [0, -20, 16, 0],
-                  y: [0, -16, 10, 0],
-                  scale: [1, 1.12, 0.95, 1],
+                  x: [0, 20, -12, 0],
+                  y: [0, -16, 14, 0],
                 }
           }
-          transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
-          className="hidden sm:block absolute left-[42%] bottom-[12%] w-14 h-14 rounded-full border-[6px] border-[#56C6BC]/25 will-change-transform"
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          className="hidden md:block absolute left-[-6%] top-[24%] w-[340px] h-[340px] rounded-full bg-[#F16E00]/[0.045] blur-[100px] will-change-transform"
+        />
+
+        {/* Precision Orbital Astrolabe Stage Centered Behind Portrait Side */}
+        <div className="absolute right-1/2 translate-x-1/2 lg:translate-x-0 lg:right-[3%] xl:right-[7%] top-[56%] lg:top-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] lg:w-[640px] lg:h-[640px] flex items-center justify-center">
+          {/* Outer Dashed Orbital Ring + Orbiting Nodes */}
+          <motion.svg
+            viewBox="0 0 640 640"
+            className="w-full h-full will-change-transform"
+            animate={prefersReducedMotion ? undefined : { rotate: 360 }}
+            transition={{ duration: 54, repeat: Infinity, ease: "linear" }}
+          >
+            <circle
+              cx="320"
+              cy="320"
+              r="298"
+              fill="none"
+              stroke="#4A32A1"
+              strokeOpacity="0.14"
+              strokeWidth="1.25"
+              strokeDasharray="6 10"
+            />
+            <path
+              d="M 110 110 A 298 298 0 0 1 495 78"
+              fill="none"
+              stroke="#4A32A1"
+              strokeOpacity="0.32"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <circle cx="495" cy="78" r="5" fill="#4A32A1" fillOpacity="0.55" />
+            <circle cx="110" cy="530" r="4.5" fill="#56C6BC" fillOpacity="0.7" />
+            <circle cx="614" cy="368" r="3.5" fill="#F16E00" fillOpacity="0.6" />
+          </motion.svg>
+
+          {/* Counter-Rotating Middle Architectural Ring */}
+          <motion.svg
+            viewBox="0 0 500 500"
+            className="absolute w-[78%] h-[78%] will-change-transform"
+            animate={prefersReducedMotion ? undefined : { rotate: -360 }}
+            transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+          >
+            <circle
+              cx="250"
+              cy="250"
+              r="230"
+              fill="none"
+              stroke="#18181B"
+              strokeOpacity="0.08"
+              strokeWidth="1"
+              strokeDasharray="3 9"
+            />
+            <path
+              d="M 250 20 A 230 230 0 0 1 465 328"
+              fill="none"
+              stroke="#56C6BC"
+              strokeOpacity="0.45"
+              strokeWidth="2"
+              strokeLinecap="round"
+            />
+            <circle cx="250" cy="20" r="4" fill="#56C6BC" fillOpacity="0.85" />
+            <circle cx="62" cy="382" r="4" fill="#4A32A1" fillOpacity="0.4" />
+          </motion.svg>
+
+          {/* Inner Subtle Wireframe Rounded Frame */}
+          <motion.div
+            animate={
+              prefersReducedMotion
+                ? undefined
+                : {
+                    rotate: [12, 24, 6, 12],
+                    scale: [1, 1.03, 0.98, 1],
+                  }
+            }
+            transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+            className="absolute w-[58%] h-[58%] rounded-[48px] border border-[#4A32A1]/[0.14] will-change-transform"
+          />
+        </div>
+
+        {/* Minimal Floating Geometric Particles */}
+        <motion.div
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { y: [0, -14, 0], x: [0, 10, 0], rotate: [0, 45, 0] }
+          }
+          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
+          className="hidden md:flex absolute left-[8%] top-[20%] w-6 h-6 items-center justify-center text-[#4A32A1]/30 will-change-transform"
+        >
+          <svg viewBox="0 0 24 24" className="w-full h-full" fill="none" stroke="currentColor" strokeWidth="1.75">
+            <path d="M12 3v18M3 12h18" />
+          </svg>
+        </motion.div>
+
+        <motion.div
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { y: [0, 16, 0], x: [0, -12, 0] }
+          }
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          className="hidden sm:block absolute left-[44%] top-[16%] w-3 h-3 rounded-full border-2 border-[#56C6BC]/60 will-change-transform"
+        />
+
+        <motion.div
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : { y: [0, -18, 0], rotate: [0, 180, 360] }
+          }
+          transition={{ duration: 18, repeat: Infinity, ease: "linear" }}
+          className="hidden sm:block absolute left-[38%] bottom-[14%] w-4 h-4 rounded-[4px] border border-[#F16E00]/45 will-change-transform"
         />
       </div>
 
       {/* Grainy Noise Texture Overlay */}
-      <div className="absolute inset-0 pointer-events-none opacity-[0.03] z-[1] bg-noise-pattern" />
+      <div className="absolute inset-0 pointer-events-none opacity-[0.025] z-[1] bg-noise-pattern" />
 
 
       <div className="w-full max-w-[1100px] mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16 items-center relative z-10">
