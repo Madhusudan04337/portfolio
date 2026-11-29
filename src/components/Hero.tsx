@@ -1,4 +1,4 @@
-import { animate, motion, useMotionValue, useTransform } from "motion/react";
+import { animate, motion, useMotionValue, useReducedMotion, useTransform } from "motion/react";
 import { useEffect } from "react";
 import { Github, Linkedin } from "lucide-react";
 import { heroData } from "../data";
@@ -10,6 +10,7 @@ const ease = [0.4, 0, 0.2, 1] as const;
 export function Hero() {
   const count = useMotionValue(0);
   const rounded = useTransform(count, Math.round);
+  const prefersReducedMotion = useReducedMotion();
 
   useEffect(() => {
     const animation = animate(count, heroData.dataIncrementTarget, {
@@ -22,11 +23,86 @@ export function Hero() {
 
   return (
     <section className="relative min-h-[100dvh] flex items-center justify-center pt-20 md:pt-32 pb-20 px-6 bg-white overflow-hidden" id="hero">
-      {/* Background Graphic (Purple overlapping shapes) */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        <div className="absolute right-[-10%] md:right-[-10%] top-[5%] md:top-[10%] w-[400px] h-[400px] md:w-[800px] md:h-[800px] border-[40px] md:border-[120px] border-[#4A32A1]/5 rounded-full transform rotate-45" />
-        <div className="absolute left-[-20%] bottom-[-10%] w-[300px] h-[300px] bg-teal-50/50 rounded-full blur-[100px] md:hidden" />
-        <div className="absolute right-[-30%] md:right-[-20%] top-[40%] w-[500px] h-[500px] md:w-[600px] md:h-[600px] border-[80px] md:border-[100px] border-[#4A32A1]/10 rounded-[80px] transform -rotate-12 hidden sm:block" />
+      {/* Background Graphic (Clean animated floating geometric objects) */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+        {/* Large Orbital Ring */}
+        <motion.div
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  x: [0, -24, 10, 0],
+                  y: [0, 18, -12, 0],
+                  rotate: [45, 62, 38, 45],
+                  scale: [1, 1.035, 0.985, 1],
+                }
+          }
+          transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute right-[-10%] md:right-[-10%] top-[5%] md:top-[10%] w-[400px] h-[400px] md:w-[800px] md:h-[800px] border-[40px] md:border-[120px] border-[#4A32A1]/[0.055] rounded-full will-change-transform"
+          style={{ rotate: 45 }}
+        />
+
+        {/* Large Counter-Rotating Rounded Square Frame */}
+        <motion.div
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  x: [0, 26, -14, 0],
+                  y: [0, -24, 14, 0],
+                  rotate: [-12, 8, -20, -12],
+                  scale: [1, 0.965, 1.025, 1],
+                }
+          }
+          transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute right-[-30%] md:right-[-20%] top-[40%] w-[500px] h-[500px] md:w-[600px] md:h-[600px] border-[80px] md:border-[100px] border-[#4A32A1]/10 rounded-[80px] hidden sm:block will-change-transform"
+          style={{ rotate: -12 }}
+        />
+
+        {/* Soft Drifting Teal Ambient Circle */}
+        <motion.div
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  x: [0, 28, -16, 0],
+                  y: [0, -20, 18, 0],
+                  scale: [1, 1.08, 0.96, 1],
+                }
+          }
+          transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute left-[-12%] bottom-[-8%] w-[280px] h-[280px] md:w-[420px] md:h-[420px] bg-[#7CE1D4]/20 rounded-full blur-[90px] will-change-transform"
+        />
+
+        {/* Crisp Floating Geometric Ring Object (Left Upper) */}
+        <motion.div
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  x: [0, 22, -10, 0],
+                  y: [0, -18, 12, 0],
+                  rotate: [0, 90, 180, 360],
+                }
+          }
+          transition={{ duration: 26, repeat: Infinity, ease: "linear" }}
+          className="hidden md:block absolute left-[6%] top-[18%] w-24 h-24 rounded-[26px] border-[10px] border-[#4A32A1]/[0.06] will-change-transform"
+        />
+
+        {/* Small Floating Accent Ring (Center Bottom) */}
+        <motion.div
+          animate={
+            prefersReducedMotion
+              ? undefined
+              : {
+                  x: [0, -20, 16, 0],
+                  y: [0, -16, 10, 0],
+                  scale: [1, 1.12, 0.95, 1],
+                }
+          }
+          transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
+          className="hidden sm:block absolute left-[42%] bottom-[12%] w-14 h-14 rounded-full border-[6px] border-[#56C6BC]/25 will-change-transform"
+        />
       </div>
 
       {/* Grainy Noise Texture Overlay */}

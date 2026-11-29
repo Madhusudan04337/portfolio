@@ -3,21 +3,6 @@ import { motion, AnimatePresence } from "motion/react";
 import { Award, ChevronDown, ChevronUp } from "lucide-react";
 import { certificationsData } from "../data";
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    }
-  }
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 20 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.5 } }
-};
-
 export function Certifications() {
   const [showAll, setShowAll] = useState(false);
 
@@ -26,78 +11,82 @@ export function Certifications() {
     : certificationsData.slice(0, 3);
 
   return (
-    <section id="certifications" className="py-24 px-6 bg-[#FAFAFA]">
-      <div className="max-w-[1100px] mx-auto">
-        <div className="mb-12 text-center">
-          <h2 className="text-3xl md:text-5xl font-display font-bold mb-3 text-zinc-800 tracking-tight">
-            Certifications & Credentials
+    <section
+      id="certifications"
+      className="py-24 px-6 bg-zinc-50 border-t border-zinc-200"
+    >
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-12 md:mb-16 text-center">
+          <h2 className="text-[10px] md:text-xs uppercase tracking-widest text-[#5E35B1] font-mono mb-4 font-bold">
+            VERIFIED CREDENTIALS
           </h2>
+          <h3 className="text-3xl md:text-5xl font-display font-bold text-zinc-900 tracking-tight">
+            Certifications & Credentials
+          </h3>
         </div>
 
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"
-        >
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           <AnimatePresence mode="popLayout">
-            {visibleCertifications.map((cert) => (
+            {visibleCertifications.map((cert, idx) => (
               <motion.div
                 key={cert.id}
-                variants={itemVariants}
-                initial="hidden"
-                animate="show"
-                exit={{ opacity: 0, scale: 0.95 }}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-40px" }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.45, delay: Math.min(idx, 5) * 0.05 }}
                 layout
-                className="bg-white rounded-[20px] p-5 border border-zinc-100 shadow-[0_4px_20px_rgb(0,0,0,0.02)] hover:shadow-[0_8px_30px_rgb(0,0,0,0.06)] transition-all flex flex-col h-full"
+                className="bg-white rounded-3xl p-6 border border-zinc-200 hover:border-[#5E35B1]/40 shadow-sm hover:shadow-lg transition-all flex flex-col h-full"
               >
-                <div className="flex justify-between items-start mb-4 gap-4">
-                  <h3 className="text-base md:text-lg font-bold text-zinc-800 leading-snug max-w-[200px]">
-                    {cert.title}
-                  </h3>
-                  <div className="flex flex-col items-end gap-2 shrink-0">
-                    <div className="bg-[#2B5B57] text-white text-[10px] md:text-xs font-bold px-3 py-1 rounded-full">
-                      {cert.year}
-                    </div>
-                    <div className="bg-[#EDF2F1] text-[#2B5B57] text-[10px] md:text-xs font-semibold px-2.5 py-1 rounded">
-                      {cert.level}
-                    </div>
-                  </div>
+                <div className="flex items-center justify-between gap-2 mb-4">
+                  <span className="px-3 py-1 rounded-full bg-[#5E35B1]/10 text-[#5E35B1] font-mono text-xs font-bold">
+                    {cert.year}
+                  </span>
+                  <span className="text-xs font-medium text-zinc-500">
+                    {cert.level}
+                  </span>
                 </div>
 
-                <div className="mb-6">
-                  <p className="text-sm md:text-base font-medium text-zinc-600">
-                    {cert.issuer}
-                  </p>
-                </div>
+                <h4 className="text-lg font-display font-bold text-zinc-900 leading-snug mb-2">
+                  {cert.title}
+                </h4>
 
-                <div className="mt-auto pt-4">
+                <p className="text-sm text-zinc-500 mb-6">{cert.issuer}</p>
+
+                <div className="mt-auto pt-4 border-t border-zinc-100">
                   <a
                     href={cert.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-full py-2 border border-zinc-200 rounded-full flex items-center justify-center gap-2 hover:bg-zinc-50 transition-colors text-sm font-semibold text-zinc-700"
+                    className="w-full py-2.5 rounded-full bg-zinc-100 hover:bg-[#5E35B1] text-zinc-800 hover:text-white transition-colors flex items-center justify-center gap-2 text-xs font-semibold"
                   >
-                    <Award className="w-4 h-4" /> View Credential
+                    <Award className="w-4 h-4 shrink-0" />
+                    <span>View Credential</span>
                   </a>
                 </div>
               </motion.div>
             ))}
           </AnimatePresence>
-        </motion.div>
+        </div>
 
         {certificationsData.length > 3 && (
-          <div className="mt-16 text-center">
+          <div className="mt-12 text-center">
             <motion.button
               layout
+              type="button"
               onClick={() => setShowAll(!showAll)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 bg-white border border-zinc-200 rounded-full text-zinc-800 font-bold hover:bg-zinc-50 hover:border-zinc-300 transition-all shadow-sm active:scale-95"
+              className="inline-flex items-center gap-2 px-6 py-2.5 bg-white border border-zinc-200 rounded-full text-zinc-800 text-sm font-semibold hover:bg-zinc-900 hover:text-white transition-colors shadow-sm active:scale-95 cursor-pointer"
             >
               {showAll ? (
-                <>Show Less <ChevronUp className="w-4 h-4" /></>
+                <>
+                  <span>Show Less</span>
+                  <ChevronUp className="w-4 h-4" />
+                </>
               ) : (
-                <>View All Certifications <ChevronDown className="w-4 h-4" /></>
+                <>
+                  <span>View All Certifications</span>
+                  <ChevronDown className="w-4 h-4" />
+                </>
               )}
             </motion.button>
           </div>

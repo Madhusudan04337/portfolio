@@ -95,7 +95,7 @@ function MobileProjectShortCard({
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-4 text-center bg-zinc-100 text-zinc-500">
             <Layers className="w-7 h-7 mb-2" style={{ color: project.theme.accent }} />
-            <span className="text-xs font-semibold text-zinc-700">{project.leftPanel.header}</span>
+            <span className="text-xs font-semibold text-zinc-900">{project.leftPanel.header}</span>
           </div>
         )}
       </div>
@@ -159,18 +159,14 @@ function DesktopProject3DCard({
 
         {/* Right Content Column */}
         <div className="p-6 lg:p-8 flex flex-col justify-between h-full text-left min-h-0">
-          <div className="flex items-center justify-between gap-2 mb-3">
+          <div className="flex items-center justify-between gap-2 mb-3 text-xs font-mono text-zinc-500 tabular-nums">
             <span
-              className="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-mono font-semibold uppercase tracking-wider truncate"
-              style={{
-                color: project.theme.accent,
-                backgroundColor: `color-mix(in srgb, ${project.theme.accent} 10%, transparent)`,
-                border: `1px solid color-mix(in srgb, ${project.theme.accent} 18%, transparent)`,
-              }}
+              className="font-sans font-semibold truncate"
+              style={{ color: project.theme.accent }}
             >
               {project.leftPanel.role ?? 'Featured Project'}
             </span>
-            <span className="text-xs font-mono text-zinc-400 tabular-nums shrink-0">
+            <span className="shrink-0">
               <span className="text-zinc-900 font-semibold">{String(index + 1).padStart(2, '0')}</span>
               {' / '}
               {String(total).padStart(2, '0')}
@@ -188,7 +184,7 @@ function DesktopProject3DCard({
 
             <ul className="space-y-1.5 pt-0.5">
               {project.features.map((feature) => (
-                <li key={feature} className="flex items-start gap-2 text-xs text-zinc-700">
+                <li key={feature} className="flex items-start gap-2 text-xs text-zinc-800">
                   <CheckCircle2
                     className="w-3.5 h-3.5 shrink-0 mt-0.5"
                     style={{ color: project.theme.accent }}
@@ -205,7 +201,7 @@ function DesktopProject3DCard({
             )}
           </div>
 
-          <div className="pt-4 mt-3 border-t border-zinc-100 flex items-center justify-between gap-2">
+          <div className="pt-4 mt-3 border-t border-zinc-200/80 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               {project.repoUrl && (
                 <a
@@ -213,7 +209,7 @@ function DesktopProject3DCard({
                   target="_blank"
                   rel="noreferrer"
                   aria-label={`View ${project.leftPanel.header} source`}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-zinc-200 bg-white text-zinc-700 hover:border-zinc-900 hover:text-zinc-900 text-xs font-semibold transition-colors whitespace-nowrap"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 rounded-full border border-zinc-200 bg-white text-zinc-800 hover:border-zinc-400 hover:bg-zinc-50 text-xs font-medium transition-colors whitespace-nowrap"
                 >
                   <Github className="w-3.5 h-3.5" />
                   <span className="hidden lg:inline">Source</span>
@@ -223,7 +219,7 @@ function DesktopProject3DCard({
                 href={project.liveUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 bg-zinc-900 text-white px-3.5 lg:px-4 py-2 rounded-full text-xs font-semibold transition-colors shadow-sm whitespace-nowrap hover:opacity-90"
+                className="inline-flex items-center gap-1.5 text-white px-4 py-2 rounded-full text-xs font-medium transition-opacity shadow-sm whitespace-nowrap hover:opacity-90"
                 style={{ backgroundColor: project.theme.accent }}
               >
                 <span>{project.leftPanel.buttonText}</span>
@@ -237,7 +233,7 @@ function DesktopProject3DCard({
                 e.preventDefault();
                 onSelect(project.slug);
               }}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-zinc-500 hover:text-zinc-900 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 hover:text-zinc-900 transition-colors whitespace-nowrap"
             >
               <span>Details</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -320,12 +316,15 @@ export const Projects = ({ onSelectProject }: ProjectsProps) => {
   } as CSSProperties;
 
   return (
-    <section id="projects" className="projects-section py-0 md:py-32 bg-zinc-50 relative overflow-x-clip">
+    <section
+      id="projects"
+      className="projects-section py-0 md:py-28 bg-white relative overflow-x-clip border-t border-zinc-200"
+    >
       {/* Mobile Only: Pinned GSAP Horizontal ScrollTrigger Slides */}
       <div ref={mobilePinRef} className="mobile-projects-pin-stage md:hidden">
         <header className="projects-heading">
           <div>
-            <p className="projects-eyebrow">Selected work</p>
+            <p className="projects-eyebrow">Featured Work</p>
             <h2>Projects</h2>
             <span className="projects-heading-rule" />
           </div>
@@ -370,12 +369,12 @@ export const Projects = ({ onSelectProject }: ProjectsProps) => {
 
       {/* Desktop & Tablet Only: 3D Perspective Stacked Card Carousel with image-matched colors */}
       <div
-        className="hidden md:block projects-shell max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
+        className="hidden md:block projects-shell max-w-6xl mx-auto px-6 relative z-10"
         style={desktopThemeVars}
       >
         <header className="projects-heading">
           <div>
-            <p className="projects-eyebrow">Selected work</p>
+            <p className="projects-eyebrow">Featured Work</p>
             <h2>Projects</h2>
             <span className="projects-heading-rule" />
           </div>

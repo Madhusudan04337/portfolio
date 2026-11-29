@@ -1,9 +1,6 @@
-import { motion, useScroll, useMotionValueEvent } from "motion/react";
-import { ReactNode, useState } from "react";
-import { ChevronDown } from "lucide-react";
-import { MobileFAB } from "./MobileFAB";
+import { motion, useScroll, useSpring } from "motion/react";
+import { ReactNode } from "react";
 import { BottomNav } from "./BottomNav";
-
 
 export function Layout({
   children,
@@ -12,19 +9,17 @@ export function Layout({
   children: ReactNode;
   onNavigateHome?: (sectionId?: string) => void;
 }) {
-  const { scrollY } = useScroll();
-  const [hidden, setHidden] = useState(false);
-
-  useMotionValueEvent(scrollY, "change", (latest) => {
-    const previous = scrollY.getPrevious() ?? 0;
-    if (latest > previous && latest > 150) {
-      setHidden(true);
-    } else {
-      setHidden(false);
-    }
+  const { scrollYProgress } = useScroll();
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 100,
+    damping: 30,
+    restDelta: 0.001,
   });
 
-  const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, sectionId?: string) => {
+  const handleNavClick = (
+    e: React.MouseEvent<HTMLAnchorElement>,
+    sectionId?: string
+  ) => {
     if (onNavigateHome) {
       e.preventDefault();
       onNavigateHome(sectionId);
@@ -32,62 +27,98 @@ export function Layout({
   };
 
   return (
-    <div className="min-h-screen flex flex-col px-0.5 selection:bg-[#4A32A1]/20">
-      {/* Mobile Header Strip */}
-      <div className="md:hidden fixed top-0 left-0.5 right-0.5 h-1 bg-[#4A32A1]/80 z-50" />
+    <div className="min-h-screen flex flex-col bg-white text-zinc-900 selection:bg-[#5E35B1]/20">
+      {/* Scroll Progress Indicator */}
+      <div className="fixed top-0 left-0 right-0 h-1 bg-zinc-200 z-50">
+        <motion.div
+          className="h-full bg-[#4A32A1] origin-left"
+          style={{ scaleX: smoothProgress }}
+        />
+      </div>
 
-      <motion.div
-        variants={{
-          visible: { y: 0 },
-          hidden: { y: "-150%" }
-        }}
-        animate={hidden ? "hidden" : "visible"}
-        transition={{ duration: 0.35, ease: "easeInOut" }}
-        className="fixed top-6 left-0 right-0 z-50 hidden md:flex justify-center pointer-events-none"
-
-      >
-        <nav className="pointer-events-auto w-[95%] max-w-5xl bg-white rounded-full shadow-xl shadow-zinc-200/50 border border-zinc-200/60 ring-1 ring-zinc-900/5">
-          <div className="px-2 py-2 flex items-center justify-between w-full">
-            <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              className="flex items-center justify-between w-full"
-            >
-              {/* Logo Left - Separate */}
-              <a
-                href="/"
-                onClick={(e) => handleLinkClick(e, "hero")}
-                aria-label="Go to homepage"
-                className="w-10 h-10 flex items-center justify-center bg-zinc-900 rounded-full overflow-hidden shadow-md ml-1 shrink-0"
-              >
-                <img src="/logo.webp" alt="Madhusudan" className="w-full h-full object-cover" />
-              </a>
-
-              {/* Nav Links + CTA Right - Grouped inside inner pill */}
-              <div className="flex items-center gap-3 pr-1">
-                <div className="hidden lg:flex items-center gap-1 bg-zinc-50/80 backdrop-blur-sm rounded-full px-3 py-1.5 border border-zinc-200/60">
-                  <a href="#about" onClick={(e) => handleLinkClick(e, "about")} className="px-4 py-2 text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-white hover:shadow-sm rounded-full transition-all whitespace-nowrap shrink-0">About</a>
-                  <a href="#experience" onClick={(e) => handleLinkClick(e, "experience")} className="px-4 py-2 text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-white hover:shadow-sm rounded-full transition-all whitespace-nowrap shrink-0">Experience</a>
-                  <a href="#skills" onClick={(e) => handleLinkClick(e, "skills")} className="px-4 py-2 text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-white hover:shadow-sm rounded-full transition-all whitespace-nowrap shrink-0">Skills</a>
-                  <a href="#projects" onClick={(e) => handleLinkClick(e, "projects")} className="px-4 py-2 text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-white hover:shadow-sm rounded-full transition-all whitespace-nowrap shrink-0">Projects</a>
-                  <a href="#certifications" onClick={(e) => handleLinkClick(e, "certifications")} className="px-4 py-2 text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-white hover:shadow-sm rounded-full transition-all whitespace-nowrap shrink-0">Certifications</a>
-                  <a href="#achievements" onClick={(e) => handleLinkClick(e, "achievements")} className="px-4 py-2 text-sm font-semibold text-zinc-600 hover:text-zinc-900 hover:bg-white hover:shadow-sm rounded-full transition-all whitespace-nowrap shrink-0">Achievements</a>
-                </div>
-                <a href="#contact" onClick={(e) => handleLinkClick(e, "contact")} className="px-5 py-2.5 bg-[#4A32A1] text-white rounded-full text-xs font-bold hover:bg-[#3D2887] transition-colors shadow-lg shadow-[#4A32A1]/30 whitespace-nowrap shrink-0">
-                  Let's talk
-                </a>
-              </div>
-            </motion.div>
+      {/* Header */}
+      <header className="hidden md:flex fixed top-0 left-0 right-0 z-40 px-6 py-4 md:px-12 justify-between items-center pointer-events-none">
+        <motion.a
+          href="/"
+          onClick={(e) => handleNavClick(e, "hero")}
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="pointer-events-auto flex items-center gap-2.5 bg-white/80 backdrop-blur-md px-3.5 py-2 rounded-full border border-zinc-200 shadow-sm cursor-pointer"
+          aria-label="Go to homepage"
+        >
+          <div className="w-7 h-7 rounded-full overflow-hidden flex items-center justify-center bg-zinc-900 shrink-0 shadow-sm border border-zinc-200/50">
+            <img src="/logo.webp" alt="MDK Logo" className="w-full h-full object-cover" />
           </div>
-        </nav>
-      </motion.div>
-      <main className="flex-1 mt-6 md:mt-20">{children}</main>
-      <footer className="py-10 text-center text-zinc-500 font-mono text-sm border-t border-zinc-200 mt-16">
-        <p>© {new Date().getFullYear()} Building for the future.</p>
+          <span className="font-display font-bold tracking-tight text-sm text-zinc-900">
+            Madhusudan
+          </span>
+        </motion.a>
+
+        <motion.nav
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="pointer-events-auto hidden md:flex items-center gap-6 bg-white/80 backdrop-blur-md px-6 py-2.5 rounded-full border border-zinc-200 shadow-sm text-xs font-medium text-zinc-600"
+        >
+          <a
+            href="#about"
+            onClick={(e) => handleNavClick(e, "about")}
+            className="hover:text-[#4A32A1] transition-colors"
+          >
+            About
+          </a>
+          <a
+            href="#experience"
+            onClick={(e) => handleNavClick(e, "experience")}
+            className="hover:text-[#4A32A1] transition-colors"
+          >
+            Experience
+          </a>
+          <a
+            href="#skills"
+            onClick={(e) => handleNavClick(e, "skills")}
+            className="hover:text-[#4A32A1] transition-colors"
+          >
+            Skills
+          </a>
+          <a
+            href="#projects"
+            onClick={(e) => handleNavClick(e, "projects")}
+            className="hover:text-[#4A32A1] transition-colors"
+          >
+            Projects
+          </a>
+          <a
+            href="#certifications"
+            onClick={(e) => handleNavClick(e, "certifications")}
+            className="hover:text-[#4A32A1] transition-colors"
+          >
+            Certifications
+          </a>
+          <a
+            href="#achievements"
+            onClick={(e) => handleNavClick(e, "achievements")}
+            className="hover:text-[#4A32A1] transition-colors"
+          >
+            Achievements
+          </a>
+          <a
+            href="#contact"
+            onClick={(e) => handleNavClick(e, "contact")}
+            className="bg-[#4A32A1] text-white px-4 py-1.5 rounded-full hover:bg-[#3D2887] transition-colors"
+          >
+            Let's talk
+          </a>
+        </motion.nav>
+      </header>
+
+      <main className="flex-1 pt-1">{children}</main>
+
+      <footer className="bg-zinc-50 border-t border-zinc-200 py-8 px-6 pb-24 md:pb-8 text-center text-xs text-zinc-500">
+        <p>© {new Date().getFullYear()} Madhusudan • Crafted in Chennai</p>
       </footer>
-      {/* <MobileFAB /> */}
+
       <BottomNav onNavigateHome={onNavigateHome} />
     </div>
-
   );
 }

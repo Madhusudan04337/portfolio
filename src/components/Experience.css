@@ -1,30 +1,38 @@
 .exp-section {
   position: relative;
-  overflow: hidden;
+  overflow-x: clip;
   background-color: #fafafa;
 }
 
 .timeline-container {
   position: relative;
-  max-width: 800px;
+  max-width: 860px;
   margin: 0 auto;
   padding: 0 1rem;
 }
 
-/* Vertical line */
-.timeline-container::before {
-  content: '';
+.timeline-track {
   position: absolute;
   left: 2rem;
   top: 0;
   bottom: 0;
   width: 2px;
-  background: linear-gradient(to bottom, transparent, #4A32A1 10%, #4A32A1 90%, transparent);
-  opacity: 0.2;
+  background: #e4e4e7;
+  border-radius: 999px;
+}
+
+.timeline-track-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, #5E35B1, #4A32A1);
+  border-radius: 999px;
+  transform-origin: top center;
+  transform: scaleY(0);
+  will-change: transform;
 }
 
 @media (min-width: 768px) {
-  .timeline-container::before {
+  .timeline-track {
     left: 50%;
     margin-left: -1px;
   }
@@ -32,50 +40,50 @@
 
 .timeline-item {
   position: relative;
-  margin-bottom: 3rem;
+  margin-bottom: 2.5rem;
   width: 100%;
 }
 
 .timeline-dot {
   position: absolute;
-  left: 1.5rem;
-  top: 0;
-  width: 1rem;
-  height: 1rem;
-  background: #fff;
-  border: 3px solid #4A32A1;
+  left: 1.55rem;
+  top: 1.35rem;
+  width: 0.9rem;
+  height: 0.9rem;
+  background: #ffffff;
+  border: 3px solid #5E35B1;
   border-radius: 50%;
   z-index: 10;
-  box-shadow: 0 0 10px rgba(74, 50, 161, 0.2);
+  box-shadow: 0 0 0 4px rgba(94, 53, 177, 0.12);
 }
 
 @media (min-width: 768px) {
   .timeline-dot {
     left: 50%;
-    margin-left: -0.5rem;
+    margin-left: -0.45rem;
   }
 }
 
 .timeline-content {
   position: relative;
-  margin-left: 4rem;
-  background: #fff;
+  margin-left: 3.75rem;
+  background: #ffffff;
   padding: 1.5rem;
-  border-radius: 1.5rem;
+  border-radius: 1.25rem;
   border: 1px solid #e4e4e7;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
-  transition: all 0.3s ease;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
   cursor: pointer;
 }
 
 .timeline-content:hover {
-  border-color: #4A32A1;
-  box-shadow: 0 10px 15px -3px rgba(74, 50, 161, 0.1);
+  border-color: rgba(94, 53, 177, 0.4);
+  box-shadow: 0 12px 28px -10px rgba(94, 53, 177, 0.15);
 }
 
 @media (min-width: 768px) {
   .timeline-content {
-    width: 42%;
+    width: 44%;
     margin-left: 0;
   }
 
@@ -90,14 +98,8 @@
   }
 }
 
-/* Clearfix for floating items */
 .timeline-item::after {
   content: "";
   display: table;
   clear: both;
-}
-
-.exp-accordion-content {
-  overflow: hidden;
-  transition: max-height 0.3s ease-out, opacity 0.3s ease;
 }
