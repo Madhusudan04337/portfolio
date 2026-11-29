@@ -81,8 +81,8 @@ export function Hero() {
           className="hidden md:block absolute left-[-6%] top-[24%] w-[340px] h-[340px] rounded-full bg-[#F16E00]/[0.045] blur-[100px] will-change-transform"
         />
 
-        {/* Precision Orbital Astrolabe Stage Centered Behind Portrait Side */}
-        <div className="absolute right-1/2 translate-x-1/2 lg:translate-x-0 lg:right-[3%] xl:right-[7%] top-[56%] lg:top-1/2 -translate-y-1/2 w-[360px] h-[360px] sm:w-[480px] sm:h-[480px] lg:w-[640px] lg:h-[640px] flex items-center justify-center">
+        {/* Precision Orbital Astrolabe Stage Centered Behind Portrait Side (Desktop Only) */}
+        <div className="hidden lg:flex absolute lg:right-[3%] xl:right-[7%] top-1/2 -translate-y-1/2 w-[640px] h-[640px] items-center justify-center">
           {/* Outer Dashed Orbital Ring + Orbiting Nodes */}
           <motion.svg
             viewBox="0 0 640 640"

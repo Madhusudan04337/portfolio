@@ -1,27 +1,28 @@
 import { motion } from "motion/react";
-import { ArrowRight, Code2, Database, Layers, Terminal } from "lucide-react";
+import { ArrowRight, CheckCircle2, Code, Database, Globe, Layers, Sparkles } from "lucide-react";
 import { aboutData } from "../data";
 
 export function About() {
   return (
     <section
       id="about"
-      className="py-24 px-6 bg-white relative overflow-x-clip border-t border-zinc-200"
+      className="py-20 md:py-28 px-6 bg-white relative overflow-x-clip border-t border-zinc-200"
     >
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         {/* Left Narrative */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
+          viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 0.6 }}
-          className="lg:col-span-6 space-y-6"
+          className="lg:col-span-7 space-y-6"
         >
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#5E35B1]">
-            WHO I AM
-          </span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5E35B1]/10 text-[#5E35B1] font-mono text-xs font-bold uppercase tracking-wider">
+            <Sparkles className="w-3.5 h-3.5" />
+            <span>{aboutData.kicker}</span>
+          </div>
 
-          <h2 className="text-3xl md:text-5xl font-display font-bold text-zinc-900 tracking-tight leading-tight">
+          <h2 className="text-3xl sm:text-4xl md:text-[2.5rem] font-sans font-bold text-zinc-900 tracking-tight leading-[1.2]">
             {aboutData.headline}
           </h2>
 
@@ -29,31 +30,22 @@ export function About() {
             {aboutData.bodyText}
           </p>
 
-          <div className="space-y-3 pt-2">
-            <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex items-center gap-3">
-              <Code2 className="w-5 h-5 text-[#5E35B1] shrink-0" />
-              <span className="text-xs md:text-sm font-mono text-zinc-700">
-                {aboutData.context.focus}
-              </span>
-            </div>
-            <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex items-center gap-3">
-              <Database className="w-5 h-5 text-[#4A32A1] shrink-0" />
-              <span className="text-xs md:text-sm font-mono text-zinc-700">
-                {aboutData.context.background}
-              </span>
-            </div>
-            <div className="p-4 rounded-2xl bg-zinc-50 border border-zinc-200/80 flex items-center gap-3">
-              <Layers className="w-5 h-5 text-[#5E35B1] shrink-0" />
-              <span className="text-xs md:text-sm font-mono text-zinc-700">
-                {aboutData.context.milestone}
-              </span>
-            </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            {aboutData.highlights.map((item) => (
+              <div
+                key={item}
+                className="flex items-center gap-3 p-3.5 rounded-2xl bg-zinc-50 border border-zinc-200/80 text-zinc-800 text-sm font-medium"
+              >
+                <CheckCircle2 className="w-4 h-4 text-[#5E35B1] shrink-0" />
+                <span>{item}</span>
+              </div>
+            ))}
           </div>
 
-          <div className="pt-2">
+          <div className="pt-3">
             <a
               href={aboutData.cta.href}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-zinc-900 hover:bg-[#4A32A1] text-white text-sm font-semibold transition-colors group"
+              className="inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#4A32A1] hover:bg-[#3D2887] text-white text-sm font-semibold transition-colors shadow-sm group cursor-pointer"
             >
               <span>{aboutData.cta.text}</span>
               <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -61,58 +53,52 @@ export function About() {
           </div>
         </motion.div>
 
-        {/* Right Developer Spec Card */}
+        {/* Right Clean Designer Card */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6, delay: 0.12 }}
-          className="lg:col-span-6"
+          viewport={{ once: true, margin: "-60px" }}
+          transition={{ duration: 0.6, delay: 0.1 }}
+          className="lg:col-span-5"
         >
-          <div className="rounded-3xl bg-zinc-50 border border-zinc-200 shadow-lg overflow-hidden">
-            <div className="px-5 py-3.5 border-b border-zinc-200 bg-white flex items-center justify-between">
-              <div className="flex items-center gap-2">
-                <span className="w-2.5 h-2.5 rounded-full bg-red-400" />
-                <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
-                <span className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
-              </div>
-              <span className="text-[11px] font-mono text-zinc-500">
-                developer_profile.ts
-              </span>
-              <Terminal className="w-4 h-4 text-[#5E35B1]" />
+          <div className="rounded-3xl bg-zinc-50 border border-zinc-200 p-6 md:p-8 space-y-6 shadow-sm">
+            <div className="pb-5 border-b border-zinc-200">
+              <p className="text-xs font-mono text-zinc-400 uppercase tracking-wider">Developer Profile</p>
+              <h3 className="font-display font-bold text-xl text-zinc-900 mt-0.5">Madhusudan</h3>
             </div>
 
-            <div className="p-6 md:p-8 space-y-6">
-              <div className="grid grid-cols-2 gap-4">
-                <div className="p-4 rounded-2xl bg-white border border-zinc-200">
-                  <p className="text-xs font-mono text-zinc-500">PRIMARY STACK</p>
-                  <p className="text-base font-display font-bold text-zinc-900 mt-1">
-                    MERN & Django
-                  </p>
-                </div>
-                <div className="p-4 rounded-2xl bg-white border border-zinc-200">
-                  <p className="text-xs font-mono text-zinc-500">BASE</p>
-                  <p className="text-base font-display font-bold text-zinc-900 mt-1">
-                    Chennai, IN
-                  </p>
-                </div>
+            <div className="space-y-4 text-sm text-zinc-700">
+              <div className="flex items-center justify-between py-2 border-b border-zinc-100">
+                <span className="flex items-center gap-2 text-zinc-500">
+                  <Globe className="w-4 h-4 text-[#5E35B1]" />
+                  Location
+                </span>
+                <span className="font-semibold text-zinc-900">Chennai, India</span>
               </div>
 
-              <div className="rounded-2xl bg-zinc-900 text-zinc-100 p-5 font-mono text-xs leading-relaxed space-y-1.5">
-                <p className="text-zinc-400">const developer = &#123;</p>
-                <p className="pl-4">
-                  frontend: <span className="text-purple-300">"React · TypeScript · Tailwind"</span>,
+              <div className="flex items-center justify-between py-2 border-b border-zinc-100">
+                <span className="flex items-center gap-2 text-zinc-500">
+                  <Code className="w-4 h-4 text-[#5E35B1]" />
+                  Primary Focus
+                </span>
+                <span className="font-semibold text-zinc-900">Full-Stack & Python</span>
+              </div>
+
+              <div className="flex items-center justify-between py-2">
+                <span className="flex items-center gap-2 text-zinc-500">
+                  <Database className="w-4 h-4 text-[#5E35B1]" />
+                  Databases
+                </span>
+                <span className="font-semibold text-zinc-900">PostgreSQL · MySQL</span>
+              </div>
+            </div>
+
+            <div className="pt-2">
+              <div className="rounded-2xl bg-[#5E35B1]/5 p-4 border border-[#5E35B1]/15 flex items-center gap-3">
+                <Layers className="w-5 h-5 text-[#5E35B1] shrink-0" />
+                <p className="text-xs font-medium text-zinc-700 leading-snug">
+                  Passionate about building responsive web applications with great user experience and robust backend architectures.
                 </p>
-                <p className="pl-4">
-                  backend: <span className="text-purple-300">"Node.js · Python · Django"</span>,
-                </p>
-                <p className="pl-4">
-                  databases: <span className="text-purple-300">"PostgreSQL · MongoDB · MySQL"</span>,
-                </p>
-                <p className="pl-4">
-                  mindset: <span className="text-emerald-300">"Clean Code & Reliable Architecture"</span>
-                </p>
-                <p className="text-zinc-400">&#125;;</p>
               </div>
             </div>
           </div>

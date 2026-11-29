@@ -46,7 +46,7 @@
 
 .timeline-dot {
   position: absolute;
-  left: 1.55rem;
+  left: calc(2rem + 1px - 0.45rem);
   top: 1.35rem;
   width: 0.9rem;
   height: 0.9rem;
@@ -58,6 +58,11 @@
 }
 
 @media (min-width: 768px) {
+  .timeline-track {
+    left: 50%;
+    margin-left: -1px;
+  }
+
   .timeline-dot {
     left: 50%;
     margin-left: -0.45rem;

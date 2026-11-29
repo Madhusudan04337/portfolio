@@ -178,7 +178,7 @@ export const achievementsCarouselData: AchievementSlide[] = [
         "Consistent coding & tech event excellence"
       ],
       organizer: "Inter-Collegiate Symposiums",
-      location: "Statewide",
+      location: "Across Chennai",
       button_text: "View LinkedIn Post",
       link: "https://www.linkedin.com/in/madhusudan-chennai/details/featured/"
     },

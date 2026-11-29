@@ -262,12 +262,12 @@ export function ProjectDetail({
               {String(showcaseData.length).padStart(2, '0')}
             </span>
 
-            <div className="flex items-center gap-1.5">
+            <div className="hidden sm:flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => onSelectProject(prevProject.slug)}
                 aria-label={`Previous project: ${prevProject.leftPanel.header}`}
-                className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 cursor-pointer"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
@@ -275,7 +275,7 @@ export function ProjectDetail({
                 type="button"
                 onClick={() => onSelectProject(nextProject.slug)}
                 aria-label={`Next project: ${nextProject.leftPanel.header}`}
-                className="flex h-11 w-11 sm:h-9 sm:w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 cursor-pointer"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-zinc-400 hover:text-zinc-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-zinc-900 cursor-pointer"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
@@ -293,24 +293,6 @@ export function ProjectDetail({
         >
           {/* Left Column: Typography & Actions */}
           <div className="lg:col-span-5 space-y-5 sm:space-y-6 order-1">
-            {/* Unboxed Metadata Line */}
-            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-zinc-500">
-              <span
-                className="font-semibold"
-                style={{ color: accent }}
-              >
-                {project.leftPanel.role ?? 'Featured Project'}
-              </span>
-              <span aria-hidden="true" className="text-zinc-300">·</span>
-              <span className="font-mono tabular-nums">{liveHost}</span>
-              {project.technologies.length > 0 && (
-                <>
-                  <span aria-hidden="true" className="text-zinc-300">·</span>
-                  <span>{project.technologies[0]}</span>
-                </>
-              )}
-            </div>
-
             <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] xl:text-5xl font-bold tracking-tight text-zinc-900 leading-[1.08] text-balance">
               {project.leftPanel.header}
             </h1>

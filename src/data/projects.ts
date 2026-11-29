@@ -201,7 +201,7 @@ export const showcaseData: ProjectItem[] = [
       "Tailwind CSS",
       "GSAP"
     ],
-    liveUrl: "https://teen-cabs.netlify.app/",
+    liveUrl: "https://teencabs.com/",
     repoUrl: "https://github.com/Madhusudan04337/teen-cabs.git"
   },
   {
