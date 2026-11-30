@@ -17,12 +17,12 @@ export function About() {
           transition={{ duration: 0.6 }}
           className="lg:col-span-7 space-y-6"
         >
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5E35B1]/10 text-[#5E35B1] font-mono text-xs font-bold uppercase tracking-wider">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#5E35B1]/10 text-[#5E35B1] font-display text-xs font-bold uppercase tracking-wider">
             <Sparkles className="w-3.5 h-3.5" />
             <span>{aboutData.kicker}</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl md:text-[2.5rem] font-sans font-bold text-zinc-900 tracking-tight leading-[1.2]">
+          <h2 className="text-3xl sm:text-4xl md:text-[2.5rem] font-display font-bold text-zinc-900 tracking-tight leading-[1.2]">
             {aboutData.headline}
           </h2>
 
