@@ -26,7 +26,7 @@ export function About() {
             {aboutData.headline}
           </h2>
 
-          <p className="text-zinc-600 text-base md:text-lg leading-relaxed">
+          <p className="text-zinc-600 text-sm leading-relaxed">
             {aboutData.bodyText}
           </p>
 
